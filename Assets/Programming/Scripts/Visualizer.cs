@@ -32,6 +32,7 @@ public class Visualizer : MonoBehaviour
     [SerializeField]
     private SettingsStorage storedSettings;
 #endregion
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
     #region notPathRendering
     void Awake()
     {
