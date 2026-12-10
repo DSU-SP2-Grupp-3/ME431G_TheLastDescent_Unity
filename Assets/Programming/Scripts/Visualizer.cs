@@ -8,6 +8,7 @@ using UnityEngine.AI;
 
 public class Visualizer : MonoBehaviour
 {
+    #region Variables
     [SerializeField]
     private LineRenderer lineRendererPrefab;
     private LineRenderer previewLineRenderer;
@@ -30,8 +31,9 @@ public class Visualizer : MonoBehaviour
 
     [SerializeField]
     private SettingsStorage storedSettings;
-
+#endregion
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    #region notPathRendering
     void Awake()
     {
         agentManager.AgentRegistered += OnAgentRegistered;
@@ -153,7 +155,7 @@ public class Visualizer : MonoBehaviour
         }
         highlightedAgents.UnionWith(toHighlight.Keys);
     }
-
+#endregion
     public void AppendQueuedPath(NavMeshPath inputPath, WorldAgent agent)
     {
         LineRenderer agentLineRenderer = agentVisualizeTools[agent].queueLineRenderer;
