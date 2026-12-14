@@ -178,8 +178,7 @@ public class Visualizer : MonoBehaviour
 
     public void DrawPreviewPath(NavMeshPath previewPath) //used during combat to show the potential next path when you have already clicked once.
     {
-        previewLineRenderer.positionCount = previewPath.corners.Length;
-        previewLineRenderer.SetPositions(previewPath.corners);
+        pathRend.DrawPreview(previewPath.corners);
     }
 
     public void DrawExecutingPath(NavMeshPath executingPath, WorldAgent agent) //used in exploration mode

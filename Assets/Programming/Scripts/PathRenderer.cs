@@ -16,4 +16,9 @@ public class PathRenderer : MonoBehaviour
     {
         
     }
+    
+    /*
+     * NOTES:
+     * im thinking
+     */
 }
