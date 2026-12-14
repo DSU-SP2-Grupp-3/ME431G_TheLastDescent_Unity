@@ -2,14 +2,17 @@ using UnityEngine;
 
 public class PathRenderer : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public LineRenderer PLR; //Preview
+    public LineRenderer NLR; //Normal
+    //todo consolidate PLR and NLR into one maybe?
+
+    public void DrawPreview(Vector3[] inputCorners)
     {
-        
+        PLR.positionCount = inputCorners.Length;
+        NLR.SetPositions(inputCorners);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void DrawNormal()
     {
         
     }

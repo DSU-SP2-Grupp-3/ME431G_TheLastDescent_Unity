@@ -8,6 +8,7 @@ using UnityEngine.AI;
 
 public class Visualizer : MonoBehaviour
 {
+    
     #region Variables
     [SerializeField]
     private LineRenderer lineRendererPrefab;
@@ -34,8 +35,11 @@ public class Visualizer : MonoBehaviour
 #endregion
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     #region notPathRendering
+
+    private PathRenderer pathRend;
     void Awake()
     {
+        pathRend = new();
         agentManager.AgentRegistered += OnAgentRegistered;
         agentManager.PreviewUpdated += OnPreviewUpdated;
         agentVisualizeTools = new();
