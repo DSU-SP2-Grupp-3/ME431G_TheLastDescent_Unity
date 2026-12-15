@@ -50,5 +50,8 @@ public class PathRenderer : MonoBehaviour
      * 2. a way to attach those paths to the agents easier | can maybe be done sort of easily? either way i should start with just moving teh code in here
      * 3. the linerenderer components for PLR, ALR and ELR need to be replaces with something else
      * the current idea is to make a octagonal tube between each point basically, maybe draw a sphere at each point too or something to fill gaps
+     *
+     * i think making a new dictionary here could be fine? since it wouldnt hurt to have more rendering components but shrug we'll figure it out
+     * for now i just want to make it work in a graybox enviroment, all i really need it to be able to do is like.. not look like ass
      */
 }
