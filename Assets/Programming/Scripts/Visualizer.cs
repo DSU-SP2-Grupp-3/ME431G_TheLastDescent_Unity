@@ -162,32 +162,41 @@ public class Visualizer : MonoBehaviour
 #endregion
     public void AppendQueuedPath(NavMeshPath inputPath, WorldAgent agent)
     {
-        LineRenderer agentLineRenderer = agentVisualizeTools[agent].queueLineRenderer;
-        if (agentLineRenderer.positionCount == 0) //slips in the path from the agent if there is no path currently
-        {
-            agentLineRenderer.positionCount = inputPath.corners.Length;
-            for (int i = 0; i < agentLineRenderer.positionCount; i++) { agentLineRenderer.SetPosition(i, inputPath.corners[i]); }
-        }
-        else // if the rendered path is full it instead appends the input path to line renderer
-        {
-            int startIndex = agentLineRenderer.positionCount - 1;
-            agentLineRenderer.positionCount += inputPath.corners.Length - 1;
-            for (int i = 0; i < inputPath.corners.Length; i++) { agentLineRenderer.SetPosition(i + startIndex, inputPath.corners[i]); }
-        }
+        pathRend.DrawAgentPath(inputPath.corners, agentVisualizeTools[agent].queueLineRenderer);
+        // old
+        // LineRenderer agentLineRenderer = agentVisualizeTools[agent].queueLineRenderer;
+        // if (agentLineRenderer.positionCount == 0) //slips in the path from the agent if there is no path currently
+        // {
+        //     agentLineRenderer.positionCount = inputPath.corners.Length;
+        //     for (int i = 0; i < agentLineRenderer.positionCount; i++) { agentLineRenderer.SetPosition(i, inputPath.corners[i]); }
+        // }
+        // else // if the rendered path is full it instead appends the input path to line renderer
+        // {
+        //     int startIndex = agentLineRenderer.positionCount - 1;
+        //     agentLineRenderer.positionCount += inputPath.corners.Length - 1;
+        //     for (int i = 0; i < inputPath.corners.Length; i++) { agentLineRenderer.SetPosition(i + startIndex, inputPath.corners[i]); }
+        // }
     }
 
     public void DrawPreviewPath(NavMeshPath previewPath) //used during combat to show the potential next path when you have already clicked once.
     {
         pathRend.DrawPreview(previewPath.corners);
+        //old code
+        //previewLineRenderer.positionCount = previewPath.corners.Length;
+        //previewLineRenderer.SetPositions(previewPath.corners);
     }
 
     public void DrawExecutingPath(NavMeshPath executingPath, WorldAgent agent) //used in exploration mode
     {
         // ideally the drawn path only constists of one line renderer but it was too hard to make work right now -se
         // todo: connect the line rendering later
-        LineRenderer executionLineRenderer = agentVisualizeTools[agent].executionLineRenderer;
-        executionLineRenderer.positionCount = executingPath.corners.Length;
-        executionLineRenderer.SetPositions(executingPath.corners);
+        
+        pathRend.DrawExplorePath(executingPath.corners, agentVisualizeTools[agent].executionLineRenderer);
+        
+        //oldcode
+        // LineRenderer executionLineRenderer = agentVisualizeTools[agent].executionLineRenderer; //ohhhh i see now why this is stupid. we will need a renderer per agent in some way
+        // executionLineRenderer.positionCount = executingPath.corners.Length;
+        // executionLineRenderer.SetPositions(executingPath.corners);
     }
 
     private class VisualizeTools
