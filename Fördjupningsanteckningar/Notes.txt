@@ -1,0 +1,5 @@
+Pitch: rework the agent manager a little to send an event for New Path and Path Ended which the visualizer can subscribe to. New path starts a coroutine or just sets a bool to true which is basically just "Render?".
+
+distance of agent to target / distance of start of line to target = t value
+
+consider: leave the start of the path rendered so the player can see where they came from? Useful information or just visual clutter?
