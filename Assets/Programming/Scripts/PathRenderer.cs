@@ -36,6 +36,7 @@ public class PathRenderer : MonoBehaviour
     private LineRenderer ELR;
     public void DrawExplorePath(Vector3[] inputCorners, LineRenderer lineRenderer)
     {
+        FixPath(inputCorners);
         ELR = lineRenderer;
         ELR.positionCount = inputCorners.Length;
         ELR.SetPositions(inputCorners);
@@ -43,18 +44,19 @@ public class PathRenderer : MonoBehaviour
     
     //Raindrop method, sort of inspired by Larian Stuidos AIMesh
     //Fixes the clipping via simulated "rain drops"
-    private Vector3[] outputCorners = new Vector3[0];
-    private Vector3[] FixPath(Vector3[] inputCorners)
+    private Vector3[] outputCorners;
+    private void FixPath(Vector3[] inputCorners)
     {
-        int q = -1;
+        RaycastHit hit;
         for (int i = 0; i < inputCorners.Length - 1; i++)
         {
-            q = i;
+            if (Physics.Raycast(inputCorners[i], inputCorners[i + 1] - inputCorners[i], out hit, float.MaxValue, LayerMask.GetMask("Ground")))
+            {
+                Debug.Log($"hit at {hit.point}");
+            } 
         }
-        Debug.Log($"Q = {q}, corners = {inputCorners.Length}");
-        return outputCorners;
+        //this should be a void and return outpurCorners when it is done i think, there are paths to choose
     }
-    
     
     #region RainDrop
     private void RaindropFix()
@@ -91,5 +93,11 @@ public class PathRenderer : MonoBehaviour
      *
      * i think making a new dictionary here could be fine? since it wouldnt hurt to have more rendering components but shrug we'll figure it out
      * for now i just want to make it work in a graybox enviroment, all i really need it to be able to do is like.. not look like ass
+     */
+    
+    /*
+     *Notes 2!!
+     * raindrop fix, try to send a beam from above near the issue and then add that corner +- some bullshit
+     * normalfix, finds the center between where the two clippoints are and then pushes out from that normal towards terrain
      */
 }
