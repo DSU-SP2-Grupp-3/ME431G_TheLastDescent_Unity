@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PathRenderer : MonoBehaviour
 {
-    //todo consolidate PLR and NLR into one maybe?
+    //todo consolidate LR and NLR into one maybe?
 
     //for now i am just going to pass in the visualing from visualizer i think? though since it uses paired linerenderers to agents i think we can solve it in here too?
     //something about
@@ -41,6 +41,44 @@ public class PathRenderer : MonoBehaviour
         ELR.SetPositions(inputCorners);
     }
     
+    //Raindrop method, sort of inspired by Larian Stuidos AIMesh
+    //Fixes the clipping via simulated "rain drops"
+    private Vector3[] outputCorners = new Vector3[0];
+    private Vector3[] FixPath(Vector3[] inputCorners)
+    {
+        int q = -1;
+        for (int i = 0; i < inputCorners.Length - 1; i++)
+        {
+            q = i;
+        }
+        Debug.Log($"Q = {q}, corners = {inputCorners.Length}");
+        return outputCorners;
+    }
+    
+    
+    #region RainDrop
+    private void RaindropFix()
+    {
+        /* 1. get fed a valid path
+         * 2. check if that path is okay via raycasts on the ground layer from X to X+1 where X is at most corners -1
+         * 3. fix if needed
+         * 4. yay yippee
+         */
+    }
+    #endregion 
+    
+    
+    #region NormalFix()
+
+    private void NormalFix()
+    {
+        /* 1. get fed a valid path
+         * 2. check if that path is okay via re
+         * 
+         */
+    }
+    
+    #endregion
     
     /*
      * NOTES:
