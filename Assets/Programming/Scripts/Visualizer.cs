@@ -36,16 +36,16 @@ public class Visualizer : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     #region notPathRendering
 
-    private PathRenderer pathRend;
+    public PathRenderer pathRend;
     void Awake()
     {
-        pathRend = new();
         agentManager.AgentRegistered += OnAgentRegistered;
         agentManager.PreviewUpdated += OnPreviewUpdated;
         agentVisualizeTools = new();
         currentlyExecutingCommands = new();
         highlightedAgents = new();
         previewLineRenderer = Instantiate(lineRendererPrefab, transform);
+        previewLineRenderer.name = "previewLineRenderer";
         modeSwitcher = new();
         turnManager = new();
     }
@@ -65,7 +65,9 @@ public class Visualizer : MonoBehaviour
         if (registeredAgent.team == WorldAgent.Team.Player)
         {
             LineRenderer queueLineRenderer = Instantiate(lineRendererPrefab, transform);
+            queueLineRenderer.name = $"{registeredAgent.name}_queueLineRenderer";
             LineRenderer executionLineRenderer = Instantiate(lineRendererPrefab, transform);
+            executionLineRenderer.name = $"{registeredAgent.name}_executionLineRenderer";
             VisualizeTools tools = new(queueLineRenderer, executionLineRenderer);
             agentVisualizeTools.Add(registeredAgent, tools);
             registeredAgent.CommandQueueUpdated += OnCommandQueueUpdated;
