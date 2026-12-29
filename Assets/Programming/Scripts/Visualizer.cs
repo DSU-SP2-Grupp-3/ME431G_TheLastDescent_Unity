@@ -76,6 +76,13 @@ public class Visualizer : MonoBehaviour
 
     private void OnCommandQueueUpdated(WorldAgent agent, Queue<Command> commandQueue, Command currentlyExecuting)
     {
+        /// Consider:
+        /// We put the rendering right here in this command
+        /// Just have PathRenderer.Render()
+        /// It's sent once when you click, Continuously when you hold, and once again when you reach your destination
+        /// The actual holy grail
+
+
         agentVisualizeTools[agent].Reset();
         foreach (Command command in commandQueue)
         {
