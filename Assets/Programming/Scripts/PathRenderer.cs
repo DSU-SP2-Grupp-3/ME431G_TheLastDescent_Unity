@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PathRenderer : MonoBehaviour
 {
-    [SerializeField, Min(0.1f)] private float PPPsteplength;
+    [SerializeField, Min(0.1f)] private float PPPStepLength;
     //todo consolidate LR and NLR into one maybe?
 
     //for now i am just going to pass in the visualing from visualizer i think? though since it uses paired linerenderers to agents i think we can solve it in here too?
@@ -98,9 +98,9 @@ public class PathRenderer : MonoBehaviour
         {
             output.Add(inputCorners[i]);
             distance = Vector3.Distance(inputCorners[i], inputCorners[i + 1]);
-            if (distance > PPPsteplength)
+            if (distance > PPPStepLength)
             {
-                    for (float j = 0; j < distance/PPPsteplength; j += PPPsteplength) //for the MoveTowards Interpolation
+                    for (float j = 0; j < distance/PPPStepLength; j += PPPStepLength) //for the MoveTowards Interpolation
                     {
                         Physics.Raycast(
                             Vector3.MoveTowards(inputCorners[i], inputCorners[i + 1], j)
@@ -119,7 +119,7 @@ public class PathRenderer : MonoBehaviour
         inputLR.positionCount = output.Count;
         inputLR.SetPositions(output.ToArray());
         //polishing step, simplifies the number of points to a cruder curve and then moves them up by the offset
-        inputLR.Simplify(PPPsteplength*2);
+        inputLR.Simplify(PPPStepLength*2);
         Vector3 offset = new Vector3(0, 0.3f, 0);
         for (int i = 0; i < inputLR.positionCount; i++)
         {
