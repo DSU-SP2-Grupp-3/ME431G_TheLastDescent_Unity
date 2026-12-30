@@ -95,7 +95,7 @@ public class PathRenderer : MonoBehaviour
         //polishing step, simplifies the number of points to a cruder curve and then moves them up by the offset
         inputLR.Simplify(SimplifySize); //PPPST*2 to eat most of the steps, without it we end up with thousands of points which either overflows or breaks the rendering
         //apply the offset
-        Vector3 offset = new Vector3(0, 0.3f, 0);
+        Vector3 offset = new Vector3(0, 1f, 0);
         for (int i = 0; i < inputLR.positionCount; i++)
         {
             inputLR.SetPosition(i, inputLR.GetPosition(i)+offset);
