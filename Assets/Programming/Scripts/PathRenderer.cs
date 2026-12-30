@@ -114,20 +114,25 @@ public class PathRenderer : MonoBehaviour
                     }        
             }
         }
-
+        polishPath(output, inputLR);
+    }
+    #endregion
+    private void polishPath(List<Vector3> output, LineRenderer inputLR)
+    {
         //applies the movement
         inputLR.positionCount = output.Count;
         inputLR.SetPositions(output.ToArray());
         //polishing step, simplifies the number of points to a cruder curve and then moves them up by the offset
-        inputLR.Simplify(PPPStepLength*2);
+        inputLR.Simplify(PPPStepLength*2); //PPPST*2 to eat most of the steps, without it we end up with thousands of points which either overflows or breaks the rendering
+        //do the swooshy thing
+        //apply the offset
         Vector3 offset = new Vector3(0, 0.3f, 0);
         for (int i = 0; i < inputLR.positionCount; i++)
         {
             inputLR.SetPosition(i, inputLR.GetPosition(i)+offset);
         }
+        
     }
-    #endregion
-    
     /*
      * NOTES:
      * im thinking
