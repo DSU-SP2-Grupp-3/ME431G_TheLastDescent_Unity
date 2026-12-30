@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class PathRenderer : MonoBehaviour
 {
@@ -82,18 +83,29 @@ public class PathRenderer : MonoBehaviour
     private void polishPath(List<Vector3> output, LineRenderer inputLR)
     {
         //do the swooshy thing
+        //output = RoundCorners(output);
+        inputLR.positionCount = output.Count;
         inputLR.SetPositions(output.ToArray());
         inputLR.Simplify(0.08f);
         for (int i = 0; i < inputLR.positionCount - 1; i++)
         {
             output[i] = inputLR.GetPosition(i);
         }
-        output = RoundCorners(output);
+        Vector3[] LRPath = new Vector3[inputLR.positionCount];
+
+        inputLR.GetPositions(LRPath);
+
+        List<Vector3> updatedpath = RoundCorners(LRPath);
+
+        inputLR.positionCount = updatedpath.Count;
+        inputLR.SetPositions(updatedpath.ToArray());
+        
         //applies the movement
-        inputLR.positionCount = output.Count;
-        inputLR.SetPositions(output.ToArray());
+        
+        //inputLR.SetPositions(output.ToArray());
         //polishing step, simplifies the number of points to a cruder curve and then moves them up by the offset
-        inputLR.Simplify(SimplifySize); //PPPST*2 to eat most of the steps, without it we end up with thousands of points which either overflows or breaks the rendering
+        //inputLR.Simplify(SimplifySize); //PPPST*2 to eat most of the steps, without it we end up with thousands of points which either overflows or breaks the rendering
+        //inputLR.SetPositions(RoundCorners(inputLR.GetPositions()).ToArray())
         //apply the offset
         Vector3 offset = new Vector3(0, 1f, 0);
         for (int i = 0; i < inputLR.positionCount; i++)
@@ -104,7 +116,7 @@ public class PathRenderer : MonoBehaviour
     }
 
     #region Bezier BS
-    private List<Vector3> RoundCorners(List<Vector3> path, float stepSize = 0.1f, float cornerSharpness = .25f)
+    /*private List<Vector3> RoundCorners(List<Vector3> path, float stepSize = 0.1f, float cornerSharpness = .25f)
     {
         if (path.Count < 2)
             return path;
@@ -119,7 +131,56 @@ public class PathRenderer : MonoBehaviour
             a = path[i - 1] + (1-cornerSharpness) * (b - path[i - 1]);
             c = b + (cornerSharpness) * (path[i + 1] - b);
 
-            for (float t = 0; t < 1f; t += stepSize)
+            for (float t = 0; t <= 1f; t += stepSize)
+            {
+                output.Add(Vector3.Lerp(Vector3.Lerp(a, b, t), Vector3.Lerp(b, c, t), t));
+            }
+            //a = the 75% mark between previous point in list and this one
+            //
+            //c = the 25% mark between next point and this one
+
+            ///add A to the list
+            ///do the bezier shenannigans
+            ///by the end, c is on top of the list by default
+        }
+
+        output.Add(path[path.Count - 1]);
+
+        return output;
+    }*/
+
+    /// <summary>
+    /// Rounds off corners by making them bezier curves
+    /// </summary>
+    /// <param name="input">The set of points to smooth out</param>
+    /// <param name="stepSize">Step size for the bezier. Smaller number means more points and smoother look</param>
+    /// <param name="cornerSharpness">How far from a corner to start smoothing. Smaller number => sharper corner.</param>
+    /// <param name="lengthTolerance">How short a line needs to be before we don't even bother with it</param>
+    /// <returns>A list of points with extra ones in the corners to round it out</returns>
+    private List<Vector3> RoundCorners(Vector3[] input, float stepSize = 0.1f, float cornerSharpness = .25f, float lengthTolerance = 0.1f)
+    {
+        List<Vector3> path = new List<Vector3>();
+
+        for (int i = 0; i < input.Length; i++)
+            path.Add(input[i]);
+
+        if (path.Count < 2)
+            return path;
+        Vector3 a, b, c;
+        List<Vector3> output = new List<Vector3>();
+
+        output.Add(path[0]);
+
+        for (int i = 1; i < path.Count - 1; i++)
+        {
+            if (Vector3.Distance(path[i - 1], path[i]) < lengthTolerance || Vector3.Distance(path[i + 1], path[i]) < lengthTolerance)
+                continue;
+
+            b = path[i];
+            a = path[i - 1] + (1 - cornerSharpness) * (b - path[i - 1]);
+            c = b + (cornerSharpness) * (path[i + 1] - b);
+
+            for (float t = 0; t <= 1f; t += stepSize)
             {
                 output.Add(Vector3.Lerp(Vector3.Lerp(a, b, t), Vector3.Lerp(b, c, t), t));
             }
