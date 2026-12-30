@@ -55,9 +55,6 @@ public class Visualizer : MonoBehaviour
 
         foreach (Command command in currentlyExecutingCommands.Values)
         {
-            if (command is MoveCommand)
-                continue;
-
             command.VisualizeExecution(this);
         }
     }

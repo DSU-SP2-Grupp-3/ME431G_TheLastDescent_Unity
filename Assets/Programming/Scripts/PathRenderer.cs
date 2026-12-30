@@ -76,15 +76,18 @@ public class PathRenderer : MonoBehaviour
         polishPath(output, inputLR);
     }
     #endregion
+
+    [SerializeField, Min(0)] private float SimplifySize;
+
     private void polishPath(List<Vector3> output, LineRenderer inputLR)
     {
         //do the swooshy thing
-        //output = Bezierize(output, 0.1f);
+        //output = Bezierize(output);
         //applies the movement
         inputLR.positionCount = output.Count;
         inputLR.SetPositions(output.ToArray());
         //polishing step, simplifies the number of points to a cruder curve and then moves them up by the offset
-        inputLR.Simplify(PPPStepLength*2); //PPPST*2 to eat most of the steps, without it we end up with thousands of points which either overflows or breaks the rendering
+        inputLR.Simplify(SimplifySize); //PPPST*2 to eat most of the steps, without it we end up with thousands of points which either overflows or breaks the rendering
         //apply the offset
         Vector3 offset = new Vector3(0, 0.3f, 0);
         for (int i = 0; i < inputLR.positionCount; i++)
@@ -97,7 +100,7 @@ public class PathRenderer : MonoBehaviour
     #region Bezier BS
     private List<Vector3> Bezierize(List<Vector3> path, float stepSize = 0.1f)
     {
-        if (path.Count < 2)
+        if (path.Count < 2 || stepSize <= 0.001f)
             return path;
 
         List<Vector3> output = new List<Vector3>();
