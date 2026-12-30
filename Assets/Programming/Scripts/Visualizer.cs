@@ -56,6 +56,9 @@ public class Visualizer : MonoBehaviour
 
         foreach (Command command in currentlyExecutingCommands.Values)
         {
+            if (command is MoveCommand)
+                continue;
+
             command.VisualizeExecution(this);
         }
     }
@@ -81,12 +84,17 @@ public class Visualizer : MonoBehaviour
         /// Just have PathRenderer.Render()
         /// It's sent once when you click, Continuously when you hold, and once again when you reach your destination
         /// The actual holy grail
-
+        
 
         agentVisualizeTools[agent].Reset();
         foreach (Command command in commandQueue)
         {
             command.VisualizeInQueue(this);
+
+            if (command is MoveCommand)
+            {
+                command.VisualizeInQueue(this);
+            }
         }
 
         if (currentlyExecuting != null)
@@ -227,7 +235,7 @@ public class Visualizer : MonoBehaviour
         public void Reset()
         {
             executionLineRenderer.positionCount = 0;
-            queueLineRenderer.positionCount = 0;
+            //queueLineRenderer.positionCount = 0;
         }
     }
 }
