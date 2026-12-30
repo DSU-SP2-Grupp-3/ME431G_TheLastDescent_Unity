@@ -82,6 +82,12 @@ public class PathRenderer : MonoBehaviour
     private void polishPath(List<Vector3> output, LineRenderer inputLR)
     {
         //do the swooshy thing
+        inputLR.SetPositions(output.ToArray());
+        inputLR.Simplify(0.08f);
+        for (int i = 0; i < inputLR.positionCount - 1; i++)
+        {
+            output[i] = inputLR.GetPosition(i);
+        }
         output = RoundCorners(output);
         //applies the movement
         inputLR.positionCount = output.Count;
