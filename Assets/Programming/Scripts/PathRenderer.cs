@@ -104,10 +104,34 @@ public class PathRenderer : MonoBehaviour
      * i think making a new dictionary here could be fine? since it wouldnt hurt to have more rendering components but shrug we'll figure it out
      * for now i just want to make it work in a graybox enviroment, all i really need it to be able to do is like.. not look like ass
      */
-    
+
     /*
      *Notes 2!!
      * raindrop fix, try to send a beam from above near the issue and then add that corner +- some bullshit
      * normalfix, finds the center between where the two clippoints are and then pushes out from that normal towards terrain
      */
+
+    #region Bezier BS
+    private List<Vector3> Bezierize(List<Vector3> path, float stepSize = 0.1f)
+    {
+        if (path.Count < 2)
+            return path;
+
+        List<Vector3> output = new List<Vector3>();
+
+        for (int i = 0; i < path.Count - 3; i++)
+        {
+            Vector3 a = path[i], b = path[i+1], c = path[i+2];
+
+            for (float t = 0; t < 1f; t += stepSize)
+            {
+                output.Add(Vector3.Lerp(Vector3.Lerp(a, b, t), Vector3.Lerp(b, c, t), t));
+            }
+        }
+
+        return output;
+    }
+
+
+    #endregion
 }
