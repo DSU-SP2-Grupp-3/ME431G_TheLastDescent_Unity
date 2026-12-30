@@ -4,15 +4,12 @@ using UnityEngine;
 public class PathRenderer : MonoBehaviour
 {
     [SerializeField, Min(0.1f)] private float PPPStepLength;
-    //todo consolidate LR and NLR into one maybe?
-
     //for now i am just going to pass in the visualing from visualizer i think? though since it uses paired linerenderers to agents i think we can solve it in here too?
     //something about
     private LineRenderer PLR; //Preview Line Renderer
     public void DrawPreview(Vector3[] inputCorners) //this one uses its own renderer so it doesnt need to be paired
     {
-        PLR.positionCount = inputCorners.Length;
-        PLR.SetPositions(inputCorners);
+        PPP(inputCorners, PLR);
     }
 
     private LineRenderer ALR;
@@ -21,12 +18,12 @@ public class PathRenderer : MonoBehaviour
         ALR = lineRenderer;
         if (ALR.positionCount == 0)
         {
-            ALR.positionCount = inputCorners.Length;
-            ALR.SetPositions(inputCorners);
+            PPP(inputCorners, ALR);
         }
         else //append path instead
         {
             int startIndex = ALR.positionCount - 1;
+            //todo fix this by adding custom code, currently not acceptable under PPP
             ALR.positionCount += inputCorners.Length - 1;
             for (int i = 0; i < inputCorners.Length; i++)
             {
@@ -45,46 +42,7 @@ public class PathRenderer : MonoBehaviour
     }
     
     //Raindrop method, sort of inspired by Larian Stuidos AIMesh
-    //Fixes the clipping via simulated "rain drops"
-    private Vector3[] outputCorners;
-    private void FixPath(Vector3[] inputCorners)
-    {
-        for (int i = 0; i < inputCorners.Length - 1; i++)
-        {
-            if (Physics.Raycast(inputCorners[i], inputCorners[i + 1] - inputCorners[i], out RaycastHit hit, float.MaxValue, LayerMask.GetMask("Ground")))
-            {
-                Debug.Log($"hit at {hit.point}");
-            } 
-        }
-        //this should be a void and return outpurCorners when it is done i think, there are paths to choose
-    }
-    
-    #region RainDrop
-    private void RaindropFix()
-    {
-        RaycastHit hit;
-        /* 1. get fed a valid path
-         * 2. check if that path is okay via raycasts on the ground layer from X to X+1 where X is at most corners -1
-         * 3. fix if needed
-         * 4. yay yippee
-         */
-    }
-    #endregion 
-    
-    
-    #region NormalFix
-
-    private void NormalFix()
-    {
-        /* 1. get fed a valid path
-         * 2. check if that path is okay via re
-         * 
-         */
-    }
-    
-    #endregion
-    
-    #region pointsPerPoint
+    #region RainDropFix
     ///<summary>
     /// the stupidest but also simplest fix where we simply just add a BUNCH more points
     /// the points are created based on the distance between each of the points and then returned back to the player
@@ -92,6 +50,7 @@ public class PathRenderer : MonoBehaviour
     /// using move towards makes us not be able to overshoot any point but it also introduces some annoyances with the deltasize of that function
     private void PPP(Vector3[] inputCorners, LineRenderer inputLR)
     {
+        inputLR.positionCount = 0;
         List<Vector3> output = new List<Vector3>();
         float distance;
         for (int i = 0; i < inputCorners.Length - 1; i++) //for each inputCorner
