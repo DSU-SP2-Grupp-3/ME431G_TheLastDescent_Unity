@@ -8,38 +8,37 @@ public class PathRenderer : MonoBehaviour
     //for now i am just going to pass in the visualing from visualizer i think? though since it uses paired linerenderers to agents i think we can solve it in here too?
     //something about
     private LineRenderer PLR; //Preview Line Renderer
+
+    
     public void DrawPreview(Vector3[] inputCorners) //this one uses its own renderer so it doesnt need to be paired
     {
-        PPP(inputCorners, PLR);
+        if (PLR.GetPosition(PLR.positionCount - 1) != inputCorners[^1]) { PPP(inputCorners, PLR); }
     }
 
-    private LineRenderer ALR;
     public void DrawAgentPath(Vector3[] inputCorners, LineRenderer lineRenderer)
     {
-        ALR = lineRenderer;
-        if (ALR.positionCount == 0)
+        if (lineRenderer.positionCount == 0)
         {
-            PPP(inputCorners, ALR);
+            PPP(inputCorners, lineRenderer);
         }
         else //append path instead
         {
-            int startIndex = ALR.positionCount - 1;
+            int startIndex = lineRenderer.positionCount - 1;
             //todo fix this by adding custom code, currently not acceptable under PPP
-            ALR.positionCount += inputCorners.Length - 1;
+            lineRenderer.positionCount += inputCorners.Length - 1;
             for (int i = 0; i < inputCorners.Length; i++)
             {
-                ALR.SetPosition(i+startIndex, inputCorners[i]);
+                lineRenderer.SetPosition(i+startIndex, inputCorners[i]);
             }
         }
     }
 
-    private LineRenderer ELR;
     public void DrawExplorePath(Vector3[] inputCorners, LineRenderer lineRenderer)
     {
-        PPP(inputCorners, lineRenderer);
-        // ELR = lineRenderer;
-        // ELR.positionCount = inputCorners.Length;
-        // ELR.SetPositions(inputCorners);
+        if (lineRenderer.positionCount <= 2 
+            || lineRenderer.GetPosition(lineRenderer.positionCount - 1) == inputCorners[^1]
+            && lineRenderer.GetPosition(0) != inputCorners[0])
+        { PPP(inputCorners, lineRenderer); }
     }
     
     //Raindrop method, sort of inspired by Larian Stuidos AIMesh
