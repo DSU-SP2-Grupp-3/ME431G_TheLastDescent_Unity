@@ -12,7 +12,7 @@ public class PathRenderer : MonoBehaviour
     
     public void DrawPreview(Vector3[] inputCorners) //this one uses its own renderer so it doesnt need to be paired
     {
-        if (PLR.GetPosition(PLR.positionCount - 1) != inputCorners[^1]) { PPP(inputCorners, PLR); }
+        PPP(inputCorners, PLR);
     }
 
     public void DrawAgentPath(Vector3[] inputCorners, LineRenderer lineRenderer)
